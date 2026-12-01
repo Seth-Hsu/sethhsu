@@ -12,6 +12,18 @@ function display(){
  const change=prior==null?'First available census':((pop/prior-1)*100).toFixed(1)+'% since '+dataset.years[i-1];
  document.getElementById('market-number').textContent=count(pop);
  document.getElementById('market-change').textContent=change;
+ const usd = n => '$' + (n / 1e9).toLocaleString('en-US',{maximumFractionDigits:3}) + ' bn';
+ const sorted = obj => Object.entries(obj || {}).filter(([,n]) => n != null).sort((a,b) => b[1]-a[1]);
+ const sectorRows = sorted(state.gdp_by_industry).map(([k,n]) => [industry[k] || k.replaceAll('_',' '),usd(n)]);
+ const terrainRows = sorted(state.land).map(([k,n]) => [k,(100*n).toFixed(1)+'%']);
+ const e = state.tileElevation;
+ if(e) terrainRows.unshift(['Mapped hex elevation · mean',count(e.mean)+' m'],['Range of hex means',count(e.min)+' to '+count(e.max)+' m'],['Mapped cells',count(e.cells)]);
+ const profile = [['GDP by industry · '+(state.gdp_year||'year unavailable'),[
+   ...(state.gdp!=null?[['Total nominal GDP',usd(state.gdp)]]:[]),...sectorRows,['Source',state.sourceNote || 'BEA / USACiv · current USD']]],
+ ['People & households · ACS 2025',[['Population',state.population2025],['Median household income ($)',state.median_income],['Median monthly rent ($)',state.median_rent],['Median home value ($)',state.home_value]].filter(([,v])=>v!=null).map(([l,v])=>[l,count(v)])],
+ ['Employment by industry · ACS 2025',sorted(state.jobs).map(([k,n])=>[industry[k]||k,count(n)])],
+ ['Terrain & land cover · ETOPO1 / NLCD 2021',terrainRows]];
+ drawRegionProfile(document.getElementById('us-profile'),profile.map(([title,rows])=>[title,rows.length?rows:[['Coverage','No regional observation in this source']]]));
  const chart=document.getElementById('census-bars');chart.replaceChildren();
  const max=Math.max(...state.population);
  dataset.years.forEach((y,index)=>{const button=document.createElement('button');button.type='button';button.style.setProperty('--height',(12+60*state.population[index]/max)+'px');button.setAttribute('aria-pressed',index===i);button.title=y+' · '+count(state.population[index]);button.setAttribute('aria-label',button.title);button.textContent=String(y).slice(2);button.onclick=()=>{year.value=y;display();chart.children[index].focus()};chart.append(button);});

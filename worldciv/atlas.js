@@ -3,6 +3,17 @@
 function start(D){
 const $=id=>document.getElementById(id);
 const metrics={
+"agriShare":["农业、林业和渔业增加值占比","%",[2,6,12,25],"NV.AGR.TOTL.ZS"],
+"industrialShare":["工业增加值占比（含建筑）","%",[15,22,30,40],"NV.IND.TOTL.ZS"],
+"agriValue":["农业、林业和渔业增加值","亿美元",[5,30,150,600],"NV.AGR.TOTL.CD"],
+"industrialValue":["工业增加值（含建筑）","亿美元",[50,200,1000,5000],"NV.IND.TOTL.CD"],
+"serviceValue":["服务业增加值","亿美元",[50,500,3000,10000],"NV.SRV.TOTL.CD"],
+"manufacturingValue":["制造业增加值（工业子项）","亿美元",[10,100,500,2000],"NV.IND.MANF.CD"],
+"forest":["森林面积占陆地比重","%",[5,20,35,60],"AG.LND.FRST.ZS"],
+"area":["地表面积","平方公里",[1000,50000,300000,1000000],"AG.SRF.TOTL.K2"],
+"density":["每平方公里陆地人口","人",[20,60,120,300],"EN.POP.DNST"],
+"older":["65 岁及以上人口占比","%",[5,9,15,21],"SP.POP.65UP.TO.ZS"],
+"agriJobs":["农业就业占比（ILO 模型估计）","%",[3,10,25,45],"SL.AGR.EMPL.ZS"],
 "population":["总人口", "万人", [100, 1000, 5000, 10000], "SP.POP.TOTL"],
 "workingAge":["15–64 岁人口占比", "%", [53, 60, 65, 70], "SP.POP.1564.TO.ZS"],
 "marketSize":["名义 GDP", "亿美元", [100, 1000, 5000, 20000], "NY.GDP.MKTP.CD"],
@@ -48,8 +59,14 @@ $('scope').textContent='从 1820 年以来的长期人均产出，到现代贸�
 function mapFill(v){if(v==null)return missing;let i=0;while(i<4&&v>=metrics[metric][2][i])i++;return colors[i];}
 const NS='http://www.w3.org/2000/svg';
 const shapes=[];
-for(const [c,d] of Object.entries(D.paths)){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','country');const label=document.createElementNS(NS,'title');p.append(label);if(names[c])p.addEventListener('click',()=>{pick(c)});shapes.push([c,p,label]);$('map').append(p);}
-function pick(c){if(c===peer)peer=market;market=c;render();}
+for(const [c,d] of Object.entries(D.paths)){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','country');const label=document.createElementNS(NS,'title');p.append(label);if(names[c]){
+ p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',names[c]);
+ p.addEventListener('click',()=>pick(c));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(c)}});
+ }shapes.push([c,p,label]);$('map').append(p);}
+const terrain=document.createElementNS(NS,'image');
+ terrain.setAttribute('href','./terrain.svg');terrain.setAttribute('width','720');terrain.setAttribute('height','288');terrain.setAttribute('class','terrain-glass');terrain.setAttribute('aria-hidden','true');$('map').append(terrain);
+ $('physical').onclick=()=>{const active=$('map').classList.toggle('terrain-mode');$('physical').setAttribute('aria-pressed',String(active));};
+ function pick(c){if(c===peer)peer=market;market=c;render();}
 function plot(){
  const svg=$('chart'),start=Math.max(D.counts[metric][0],year-(metric==='long'?202:34));
  const years=Array.from({length:year-start+1},(_,i)=>start+i),data=[market,peer].map(c=>years.map(y=>get(metric,c,y)));
@@ -88,6 +105,19 @@ function render(){
  const tiles=[['population','人口'],['marketSize','名义 GDP'],['unemployment','失业率']];
  $('keyfacts').replaceChildren(...tiles.map(([k,title])=>{const box=document.createElement('div'),label=document.createElement('small'),value=document.createElement('b');
  label.textContent=title+' · '+year;const n=get(k,market,year);value.textContent=n==null?'缺数':fmt(n)+' '+metrics[k][1];box.append(label,value);return box;}));
+ drawSectorMix($('sector-mix'),'产业增加值占 GDP · '+year,[['农林渔业',get('agriShare',market,year),'#93bd82'],['工业（含建筑）',get('industrialShare',market,year),'#e2ac65'],['服务业',get('services',market,year),'#7dafcb']]);
+ const categories={
+ '人口与就业':['population','density','workingAge','older','urban','unemployment','agriJobs','industryJobs','serviceJobs'],
+ '经济与产业增加值':['marketSize','growth','agriValue','industrialValue','serviceValue','manufacturingValue','agriShare','industrialShare','services','industry'],
+ '贸易、投资与创新':['imports','exports','stock','invest','inflation','credit','research','electricity','long'],
+ '土地与地形':['area','forest']};
+ const profile=Object.entries(categories).map(([group,keys])=>[group,keys.map(k=>{const n=get(k,market,year);return [metrics[k][0],n==null?'当年未收录':fmt(n)+' '+metrics[k][1]]})]);
+ const mountain=D.terrain.peaks.filter(p=>p[4]===market).sort((a,b)=>b[3]-a[3]);
+ profile[3][1].push(...(mountain.length?mountain.slice(0,8).map(p=>[p[0]+' · 地形点',fmt(p[3])+' 米']):[['地形点','此比例尺下未匹配样点']]));
+ const cities=D.terrain.settlements.filter(p=>p[3]===market).sort((a,b)=>a[4]-b[4]);
+ profile.push(['城市网络',[['地图库收录节点',cities.length+' 个'],['首都节点',cities.filter(p=>p[5]==='Admin-0 capital').map(p=>p[0]).join('、')||'未匹配'],['代表节点',cities.slice(0,8).map(p=>p[0]).join('、')||'无']]]);
+ drawRegionProfile($('world-profile'),profile);
+ if((market==='CHN'||peer==='CHN')&&['imports','exports'].includes(metric)) $('descriptor').textContent+=' 中国：1983–2019 IMF IFS 不变价年值计算同比；2020–2025 OECD 年度估计。';
  plot();lens();sim();
 }
 $('market').onchange=e=>pick(e.target.value);
@@ -121,7 +151,7 @@ function sim(){
  $('results').innerHTML='<table><thead><tr><th>情景</th><th>需求冲击</th><th>收入（万元）</th><th>经营利润（万元）</th><th>较基期利润变化（万元）</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 $('shockMode').onchange=sim;$('shock').oninput=sim;$('inputs').oninput=sim;
-$('sources').innerHTML='<dl>'+Object.entries(metrics).map(([k,[name,unit,,code]])=>'<dt>'+name+' · '+unit+'</dt><dd>'+code+' · '+D.counts[k][0]+'–'+D.counts[k][1]+' · '+fmt(D.counts[k][2])+' 条</dd>').join('')+'</dl>';
+$('sources').innerHTML='<dl>'+Object.entries(metrics).map(([k,[name,unit,,code]])=>'<dt>'+name+' · '+unit+'</dt><dd>'+code+' · '+D.counts[k][0]+'–'+D.counts[k][1]+' · '+fmt(D.counts[k][2])+' 条</dd>').join('')+'</dl><p>中国实际贸易增速来源：<a href="https://fred.stlouisfed.org/data/NMRXDCCNA">IMF 进口</a>、<a href="https://fred.stlouisfed.org/data/NXRXDCCNA">IMF 出口</a>、OECD Economic Outlook <a href="https://doi.org/10.1787/ce188438-en">2023/1</a>、<a href="https://doi.org/10.1787/83363382-en">2025/1</a>、<a href="https://doi.org/10.1787/2d1956f0-en">2026/1</a>。地形点采用 Natural Earth 具名样本，海拔按原版标注。</p>';
 render();
 
 }
@@ -129,7 +159,7 @@ render();
 async function jsonAt(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 async function boot(){
  const manifest=await jsonAt('/api/maps/world.json');
- const [paths,...entries]=await Promise.all([jsonAt(manifest.geometry),...Object.entries(manifest.indicators).map(async ([k,m])=>[k,await jsonAt(m.url)])]);
- start({places:manifest.places,counts:manifest.coverage,series:Object.fromEntries(entries),paths});
+ const [paths,terrain,...entries]=await Promise.all([jsonAt(manifest.geometry),jsonAt(manifest.terrain),...Object.entries(manifest.indicators).map(async ([k,m])=>[k,await jsonAt(m.url)])]);
+ start({places:manifest.places,counts:manifest.coverage,series:Object.fromEntries(entries),paths,terrain});
 }
 boot().catch(()=>{const msg=document.getElementById('scope');msg.textContent='部分数据加载失败，请刷新页面重试。';msg.setAttribute('role','alert');});

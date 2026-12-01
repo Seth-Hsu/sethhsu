@@ -10,7 +10,8 @@ let metric = Object.hasOwn(METRICS,params.get('metric')) ? params.get('metric') 
 let selectedCity = null;
 const groups = {
   '经济概览':['gdp','growth'],
-  '人口与就业':['pop20','share10','share20','jobs23','women23'],
+  '产业结构':['primary24','secondary24','tertiary24','primaryShare24','secondaryShare24','tertiaryShare24'],
+  '人口与就业':['pop20','child20','adult20','senior20','elder20','share10','share20','jobs23','women23'],
   '经营主体':['legal23','sites23'],
   '市场需求':['spend','retailGrowth','spendGrowth','income','incomeGrowth'],
   '外贸':['exports','exportGrowth','imports','importGrowth','trade','tradeGrowth'],
@@ -20,7 +21,7 @@ const groupOf = key => Object.keys(groups).find(group => groups[group].includes(
 const defaultPeer = region==='浙江'?'江苏':'浙江';
 let peer = names.includes(params.get('peer')) && params.get('peer')!==region ? params.get('peer') : defaultPeer;
 let zoom = 1, dx=0, dy=0;
-let view = params.get('view')==='geo'?'geo':'tiles';
+let view = ['tiles','geo'].includes(params.get('view'))?params.get('view'):'land';
 const colors=['#c8d9bd','#a2c4a7','#75ad94','#538c78','#327362','#1e5448'];
 const coords = {新疆:[0,2],西藏:[0,4],青海:[1,3],甘肃:[2,2],宁夏:[3,2],四川:[2,4],云南:[2,6],重庆:[3,4],贵州:[3,5],陕西:[3,3],内蒙古:[4,1],山西:[4,2],河南:[4,3],湖北:[4,4],湖南:[4,5],广西:[4,6],海南:[4,7],河北:[5,2],北京:[6,1],天津:[6,2],山东:[5,3],安徽:[5,4],江西:[5,5],广东:[5,6],江苏:[6,3],上海:[7,3],浙江:[6,4],福建:[6,5],辽宁:[7,2],吉林:[7,1],黑龙江:[7,0]};
 const rank = (p,k) => 1+names.filter(n=>REGIONS[n][k]>REGIONS[p][k]).length;
@@ -38,7 +39,17 @@ function toXY([lon,lat]){
 }
 function mapUI(){
   let marks='',grid='';
-  if(view==='geo'){
+  if(view==='land'){
+    const provincePath = ([p,d]) => '<path data-p="'+p+'" tabindex="0" role="button" aria-label="'+p+' '+fmt(p,metric)+'" d="'+d+'" fill="'+fill(p)+'" stroke="'+(p===region?'#e6ae44':p===peer?'#aa6349':'#ece9ce')+'" stroke-width="'+(p===region?3:1.1)+'"><title>'+p+' · '+fmt(p,metric)+'</title></path>';
+    const places = [...PROVINCE_SHAPES].sort((a,b)=>Number(a[0]===region)-Number(b[0]===region));
+    marks=places.map(provincePath).join('')+'<image href="./terrain.svg" width="740" height="415" class="terrain-glass" pointer-events="none"/>';
+    for(const [p,,center] of places){
+      if(['香港','澳门'].includes(p))continue;
+      if(['上海','天津','北京','宁夏'].includes(p)&&p!==region)continue;
+      const [x,y]=center;
+      marks+='<text pointer-events="none" x="'+x+'" y="'+y+'" text-anchor="middle" fill="#202b28" stroke="#f7eed7" stroke-width="2.3" paint-order="stroke" font-weight="650" font-size="11">'+p+'</text>';
+    }
+  }else if(view==='geo'){
     for(let lon=70;lon<=150;lon+=5){const [x]=toXY([lon,33]);grid+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="415"/><text x="'+(x+3)+'" y="16">'+lon+'°E</text>';}
     for(let lat=15;lat<=55;lat+=5){const [,y]=toXY([108,lat]);grid+='<line x1="0" y1="'+y+'" x2="740" y2="'+y+'"/><text x="5" y="'+(y-3)+'">'+lat+'°N</text>';}
     const occupied=[];
@@ -58,9 +69,9 @@ function mapUI(){
     for(const p of names){const [c,r]=coords[p],x=45+c*80+(r%2)*36,y=31+r*49;
       marks+='<g class="point" role="button" tabindex="0" aria-label="'+p+'，'+fmt(p,metric)+'" data-p="'+p+'" transform="translate('+x+' '+y+')"><title>'+p+' · '+fmt(p,metric)+'</title><polygon points="-35,-15 0,-29 35,-15 35,15 0,29 -35,15" fill="'+fill(p)+'" stroke="'+(p===region?'#ca8a31':p===peer?'#9d5845':'#f4f6ec')+'" stroke-width="'+(p===region?5:p===peer?3:2)+'"/><text text-anchor="middle" y="-1" fill="'+(rank(p,metric)<=16?'#fff':'#163c32')+'" font-size="15">'+p+'</text><text class="tile-value" text-anchor="middle" y="14" fill="'+(rank(p,metric)<=16?'#fff':'#163c32')+'" font-size="11">'+format(REGIONS[p][metric]/METRICS[metric][2],Math.min(1,METRICS[metric][3]))+'</text></g>';}
   }
-  $('plot').innerHTML='<svg viewBox="0 0 740 415" aria-label="'+(view==='geo'?'城市空间分布':'地区蜂巢图')+'"><g stroke="#bed0bc" stroke-width=".7">'+grid.replaceAll('<text ','<text stroke="none" fill="#687e6b" font-size="10" ')+'</g>'+marks+'</svg>';
+  $('plot').innerHTML='<svg viewBox="0 0 740 415" aria-label="'+(view==='geo'?'城市空间分布':view==='land'?'省级地形版图':'地区蜂巢图')+'"><g stroke="#bed0bc" stroke-width=".7">'+grid.replaceAll('<text ','<text stroke="none" fill="#687e6b" font-size="10" ')+'</g>'+marks+'</svg>';
   $('zoom-tools').style.display=view==='geo'?'flex':'none';
-  $('legend').textContent=(view==='geo'?'城市位置 · 可拖动视图':'每格代表一个地区')+' · 由浅到深表示排名由低到高';
+  $('legend').textContent=(view==='geo'?'城市位置 · 可拖动视图':view==='land'?'地形与省界 · 山形代表已收录地形点':'每格代表一个地区')+' · 由浅到深表示排名由低到高';
   const svg=$('plot').firstElementChild;
   svg.querySelectorAll('[data-p]').forEach(el=>{const pick=()=>{const key=el.dataset.city||el.dataset.p; const keyboard=document.activeElement===el; select(el.dataset.p,el.dataset.city||null); if(keyboard) [...$('plot').querySelectorAll('[data-p]')].find(node=>(node.dataset.city||node.dataset.p)===key)?.focus();};el.onclick=pick;el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pick()}};});
   if(view==='geo'){
@@ -80,6 +91,10 @@ function comparisonTable(keys) {
 }
 const metricYear=k=>/\d{2}$/.test(k)?2000+Number(k.slice(-2)):2025;
 function render(){
+  drawSectorMix($('sector-mix'),region+' · 2024 年产业占比',[['第一产业',REGIONS[region].primaryShare24,'#93bd82'],['第二产业',REGIONS[region].secondaryShare24,'#e2ac65'],['第三产业',REGIONS[region].tertiaryShare24,'#7dafcb']]);
+  const sections=Object.entries(groups).map(([title,keys])=>[title,keys.map(k=>[METRICS[k][0]+' · '+metricYear(k),fmt(region,k)])]);
+  const cities=PROVINCE_CITIES[region];sections.push(['城市网络',[['省会或首府',CAPITALS[region]],['地图库收录节点',cities.length+' 个'],['代表节点',cities.slice(0,8).join('、')||'无']]]);const mountains=PROVINCE_TERRAIN[region];
+  sections.push(['地形样点 · Natural Earth',mountains.length?mountains.map(p=>[p.name,p.elevationM+' 米']):[['收录情况','该省当前未匹配具名高程点']]]);drawRegionProfile($('province-profile'),sections);
   const group=groupOf(metric);
   const active=groups[group];
   $('metric').innerHTML=options(active.map(k=>[k,METRICS[k][0]]),metric);
