@@ -1,0 +1,1 @@
+{"version": 1, "maps": [{"label": "美国", "page": "/usaciv/", "data": "/api/maps/us.json"}, {"label": "中国", "page": "/chinaciv/", "data": "/api/maps/cn.json"}, {"label": "世界", "page": "/worldciv/", "data": "/api/maps/world.json"}]}

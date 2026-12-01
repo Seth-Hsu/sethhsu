@@ -16,7 +16,14 @@ const REGIONS = {
     "exportGrowth": 1.9,
     "imports": 4835.1,
     "importGrowth": 7.3,
-    "parcelYield": 6.5249
+    "parcelYield": 6.5249,
+    "legal23": 465.9,
+    "sites23": 496.2,
+    "jobs23": 5285.7,
+    "women23": 2123.3,
+    "pop20": 126012510,
+    "share20": 8.93,
+    "share10": 7.79
   },
   "辽宁": {
     "gdp": 33182.9,
@@ -35,7 +42,14 @@ const REGIONS = {
     "exportGrowth": 7.4,
     "imports": 476.3,
     "importGrowth": -12.3,
-    "parcelYield": 7.885
+    "parcelYield": 7.885,
+    "legal23": 90.8,
+    "sites23": 99.5,
+    "jobs23": 972.4,
+    "women23": 389.7,
+    "pop20": 42591407,
+    "share20": 3.02,
+    "share10": 3.27
   },
   "江苏": {
     "gdp": 142351.5,
@@ -54,7 +68,14 @@ const REGIONS = {
     "exportGrowth": 7.8,
     "imports": 2784.9,
     "importGrowth": 1,
-    "parcelYield": 6.8652
+    "parcelYield": 6.8652,
+    "legal23": 290.7,
+    "sites23": 313.4,
+    "jobs23": 3881.6,
+    "women23": 1460.7,
+    "pop20": 84748016,
+    "share20": 6.0,
+    "share10": 5.87
   },
   "云南": {
     "gdp": 32765.8,
@@ -73,7 +94,14 @@ const REGIONS = {
     "exportGrowth": 1.2,
     "imports": 251.1,
     "importGrowth": 14.5,
-    "parcelYield": 8.5856
+    "parcelYield": 8.5856,
+    "legal23": 75.1,
+    "sites23": 87.0,
+    "jobs23": 900.4,
+    "women23": 366.0,
+    "pop20": 47209277,
+    "share20": 3.34,
+    "share10": 3.43
   },
   "山东": {
     "gdp": 103197,
@@ -92,7 +120,14 @@ const REGIONS = {
     "exportGrowth": 3.5,
     "imports": 1912.2,
     "importGrowth": 4.5,
-    "parcelYield": 6.2709
+    "parcelYield": 6.2709,
+    "legal23": 278.5,
+    "sites23": 300.2,
+    "jobs23": 3250.9,
+    "women23": 1254.1,
+    "pop20": 101527453,
+    "share20": 7.19,
+    "share10": 7.15
   },
   "广西": {
     "gdp": 29727.5,
@@ -111,7 +146,14 @@ const REGIONS = {
     "exportGrowth": 10.1,
     "imports": 460.6,
     "importGrowth": 4.8,
-    "parcelYield": 7.4917
+    "parcelYield": 7.4917,
+    "legal23": 64.4,
+    "sites23": 73.0,
+    "jobs23": 875.5,
+    "women23": 396.7,
+    "pop20": 50126804,
+    "share20": 3.55,
+    "share10": 3.44
   },
   "浙江": {
     "gdp": 94545,
@@ -130,7 +172,14 @@ const REGIONS = {
     "exportGrowth": 6.5,
     "imports": 1902.7,
     "importGrowth": -0.3,
-    "parcelYield": 4.485
+    "parcelYield": 4.485,
+    "legal23": 228.0,
+    "sites23": 243.1,
+    "jobs23": 3208.9,
+    "women23": 1226.6,
+    "pop20": 64567588,
+    "share20": 4.57,
+    "share10": 4.06
   },
   "内蒙古": {
     "gdp": 26710,
@@ -149,7 +198,14 @@ const REGIONS = {
     "exportGrowth": 4.9,
     "imports": 182.9,
     "importGrowth": 6.4,
-    "parcelYield": 11.7823
+    "parcelYield": 11.7823,
+    "legal23": 40.9,
+    "sites23": 46.2,
+    "jobs23": 549.0,
+    "women23": 212.5,
+    "pop20": 24049155,
+    "share20": 1.7,
+    "share10": 1.84
   },
   "四川": {
     "gdp": 67665.3,
@@ -168,7 +224,14 @@ const REGIONS = {
     "exportGrowth": -2,
     "imports": 591.3,
     "importGrowth": -1.5,
-    "parcelYield": 7.6182
+    "parcelYield": 7.6182,
+    "legal23": 136.7,
+    "sites23": 153.3,
+    "jobs23": 2114.2,
+    "women23": 856.7,
+    "pop20": 83674866,
+    "share20": 5.93,
+    "share10": 6.0
   },
   "山西": {
     "gdp": 25495.7,
@@ -187,7 +250,14 @@ const REGIONS = {
     "exportGrowth": -34.6,
     "imports": 93.9,
     "importGrowth": -1.3,
-    "parcelYield": 7.4883
+    "parcelYield": 7.4883,
+    "legal23": 70.0,
+    "sites23": 76.8,
+    "jobs23": 878.1,
+    "women23": 326.6,
+    "pop20": 34915616,
+    "share20": 2.47,
+    "share10": 2.67
   },
   "河南": {
     "gdp": 66632.8,
@@ -206,7 +276,14 @@ const REGIONS = {
     "exportGrowth": 17.4,
     "imports": 445.9,
     "importGrowth": 6.7,
-    "parcelYield": 5.2376
+    "parcelYield": 5.2376,
+    "legal23": 209.7,
+    "sites23": 227.9,
+    "jobs23": 2642.8,
+    "women23": 1066.3,
+    "pop20": 99365519,
+    "share20": 7.04,
+    "share10": 7.02
   },
   "贵州": {
     "gdp": 23562.2,
@@ -225,7 +302,14 @@ const REGIONS = {
     "exportGrowth": -10.7,
     "imports": 46.3,
     "importGrowth": 17.2,
-    "parcelYield": 8.9657
+    "parcelYield": 8.9657,
+    "legal23": 52.2,
+    "sites23": 60.4,
+    "jobs23": 663.6,
+    "women23": 278.3,
+    "pop20": 38562148,
+    "share20": 2.73,
+    "share10": 2.59
   },
   "湖北": {
     "gdp": 62660.9,
@@ -244,7 +328,14 @@ const REGIONS = {
     "exportGrowth": 19,
     "imports": 352.5,
     "importGrowth": 14.4,
-    "parcelYield": 6.2108
+    "parcelYield": 6.2108,
+    "legal23": 142.3,
+    "sites23": 156.3,
+    "jobs23": 1834.4,
+    "women23": 716.2,
+    "pop20": 57752557,
+    "share20": 4.09,
+    "share10": 4.27
   },
   "新疆": {
     "gdp": 21462.1,
@@ -263,7 +354,14 @@ const REGIONS = {
     "exportGrowth": 24.2,
     "imports": 83.4,
     "importGrowth": -9.4,
-    "parcelYield": 13.9394
+    "parcelYield": 13.9394,
+    "legal23": 36.3,
+    "sites23": 42.9,
+    "jobs23": 538.7,
+    "women23": 222.4,
+    "pop20": 25852345,
+    "share20": 1.83,
+    "share10": 1.63
   },
   "福建": {
     "gdp": 60199.5,
@@ -282,7 +380,14 @@ const REGIONS = {
     "exportGrowth": -7.3,
     "imports": 1016.3,
     "importGrowth": -3.7,
-    "parcelYield": 6.8363
+    "parcelYield": 6.8363,
+    "legal23": 126.5,
+    "sites23": 137.1,
+    "jobs23": 1770.6,
+    "women23": 708.6,
+    "pop20": 41540086,
+    "share20": 2.94,
+    "share10": 2.75
   },
   "天津": {
     "gdp": 18539.8,
@@ -301,7 +406,14 @@ const REGIONS = {
     "exportGrowth": 9.5,
     "imports": 566,
     "importGrowth": -4.6,
-    "parcelYield": 8.9158
+    "parcelYield": 8.9158,
+    "legal23": 42.5,
+    "sites23": 45.5,
+    "jobs23": 524.0,
+    "women23": 205.7,
+    "pop20": 13866009,
+    "share20": 0.98,
+    "share10": 0.97
   },
   "上海": {
     "gdp": 56708.7,
@@ -320,7 +432,14 @@ const REGIONS = {
     "exportGrowth": 10.2,
     "imports": 3487.9,
     "importGrowth": 1.2,
-    "parcelYield": 48.7534
+    "parcelYield": 48.7534,
+    "legal23": 77.2,
+    "sites23": 87.2,
+    "jobs23": 1310.0,
+    "women23": 566.1,
+    "pop20": 24870895,
+    "share20": 1.76,
+    "share10": 1.72
   },
   "黑龙江": {
     "gdp": 16878,
@@ -339,7 +458,14 @@ const REGIONS = {
     "exportGrowth": 4.5,
     "imports": 309.2,
     "importGrowth": -2.3,
-    "parcelYield": 9.1641
+    "parcelYield": 9.1641,
+    "legal23": 36.9,
+    "sites23": 43.2,
+    "jobs23": 493.0,
+    "women23": 197.2,
+    "pop20": 31850088,
+    "share20": 2.26,
+    "share10": 2.86
   },
   "湖南": {
     "gdp": 55308.7,
@@ -358,7 +484,14 @@ const REGIONS = {
     "exportGrowth": -4.6,
     "imports": 308.5,
     "importGrowth": -4.1,
-    "parcelYield": 5.6454
+    "parcelYield": 5.6454,
+    "legal23": 102.3,
+    "sites23": 113.3,
+    "jobs23": 1630.2,
+    "women23": 652.3,
+    "pop20": 66444864,
+    "share20": 4.71,
+    "share10": 4.9
   },
   "吉林": {
     "gdp": 14973.9,
@@ -377,7 +510,14 @@ const REGIONS = {
     "exportGrowth": 11.4,
     "imports": 123,
     "importGrowth": -19.5,
-    "parcelYield": 9.1688
+    "parcelYield": 9.1688,
+    "legal23": 34.6,
+    "sites23": 39.1,
+    "jobs23": 477.4,
+    "women23": 195.9,
+    "pop20": 24073453,
+    "share20": 1.71,
+    "share10": 2.05
   },
   "安徽": {
     "gdp": 52989,
@@ -396,7 +536,14 @@ const REGIONS = {
     "exportGrowth": 17.2,
     "imports": 463,
     "importGrowth": 15.6,
-    "parcelYield": 4.9801
+    "parcelYield": 4.9801,
+    "legal23": 132.9,
+    "sites23": 146.8,
+    "jobs23": 1773.9,
+    "women23": 668.0,
+    "pop20": 61027171,
+    "share20": 4.32,
+    "share10": 4.44
   },
   "甘肃": {
     "gdp": 13697.5,
@@ -415,7 +562,14 @@ const REGIONS = {
     "exportGrowth": 43.9,
     "imports": 73.8,
     "importGrowth": 8.1,
-    "parcelYield": 13.0363
+    "parcelYield": 13.0363,
+    "legal23": 39.2,
+    "sites23": 44.6,
+    "jobs23": 465.4,
+    "women23": 184.9,
+    "pop20": 25019831,
+    "share20": 1.77,
+    "share10": 1.91
   },
   "北京": {
     "gdp": 52073.4,
@@ -434,7 +588,14 @@ const REGIONS = {
     "exportGrowth": 3.3,
     "imports": 3583.2,
     "importGrowth": -15.1,
-    "parcelYield": 11.6629
+    "parcelYield": 11.6629,
+    "legal23": 117.9,
+    "sites23": 127.0,
+    "jobs23": 1313.6,
+    "women23": 559.2,
+    "pop20": 21893095,
+    "share20": 1.55,
+    "share10": 1.46
   },
   "海南": {
     "gdp": 8108.9,
@@ -453,7 +614,14 @@ const REGIONS = {
     "exportGrowth": -11.1,
     "imports": 253.2,
     "importGrowth": 4.9,
-    "parcelYield": 15.4548
+    "parcelYield": 15.4548,
+    "legal23": 17.4,
+    "sites23": 19.2,
+    "jobs23": 193.7,
+    "women23": 84.6,
+    "pop20": 10081232,
+    "share20": 0.71,
+    "share10": 0.65
   },
   "河北": {
     "gdp": 49305.2,
@@ -472,7 +640,14 @@ const REGIONS = {
     "exportGrowth": 4.9,
     "imports": 404.7,
     "importGrowth": 18.8,
-    "parcelYield": 5.7023
+    "parcelYield": 5.7023,
+    "legal23": 149.5,
+    "sites23": 161.6,
+    "jobs23": 1693.8,
+    "women23": 676.2,
+    "pop20": 74610235,
+    "share20": 5.28,
+    "share10": 5.36
   },
   "宁夏": {
     "gdp": 5696.5,
@@ -491,7 +666,14 @@ const REGIONS = {
     "exportGrowth": 1.6,
     "imports": 7.8,
     "importGrowth": 6.1,
-    "parcelYield": 10.4936
+    "parcelYield": 10.4936,
+    "legal23": 11.3,
+    "sites23": 12.9,
+    "jobs23": 164.0,
+    "women23": 68.5,
+    "pop20": 7202654,
+    "share20": 0.51,
+    "share10": 0.47
   },
   "陕西": {
     "gdp": 36551.1,
@@ -510,7 +692,14 @@ const REGIONS = {
     "exportGrowth": 21.4,
     "imports": 229.6,
     "importGrowth": 10.6,
-    "parcelYield": 7.1539
+    "parcelYield": 7.1539,
+    "legal23": 88.9,
+    "sites23": 96.7,
+    "jobs23": 1103.5,
+    "women23": 425.1,
+    "pop20": 39528999,
+    "share20": 2.8,
+    "share10": 2.79
   },
   "青海": {
     "gdp": 4121.8,
@@ -529,7 +718,14 @@ const REGIONS = {
     "exportGrowth": 41.3,
     "imports": 1.2,
     "importGrowth": -47.1,
-    "parcelYield": 19.4953
+    "parcelYield": 19.4953,
+    "legal23": 9.8,
+    "sites23": 11.0,
+    "jobs23": 128.8,
+    "women23": 51.2,
+    "pop20": 5923957,
+    "share20": 0.42,
+    "share10": 0.42
   },
   "江西": {
     "gdp": 36020,
@@ -548,7 +744,14 @@ const REGIONS = {
     "exportGrowth": 1.3,
     "imports": 241.2,
     "importGrowth": 3.7,
-    "parcelYield": 6.4592
+    "parcelYield": 6.4592,
+    "legal23": 76.0,
+    "sites23": 84.2,
+    "jobs23": 1131.2,
+    "women23": 462.9,
+    "pop20": 45188635,
+    "share20": 3.2,
+    "share10": 3.33
   },
   "西藏": {
     "gdp": 3031.9,
@@ -567,7 +770,14 @@ const REGIONS = {
     "exportGrowth": -46.1,
     "imports": 3.3,
     "importGrowth": 74.2,
-    "parcelYield": 24.5039
+    "parcelYield": 24.5039,
+    "legal23": 8.7,
+    "sites23": 9.9,
+    "jobs23": 96.5,
+    "women23": 34.4,
+    "pop20": 3648100,
+    "share20": 0.26,
+    "share10": 0.22
   },
   "重庆": {
     "gdp": 33757.9,
@@ -586,7 +796,14 @@ const REGIONS = {
     "exportGrowth": 9.6,
     "imports": 338.1,
     "importGrowth": 15.8,
-    "parcelYield": 7.1013
+    "parcelYield": 7.1013,
+    "legal23": 73.6,
+    "sites23": 80.5,
+    "jobs23": 1032.6,
+    "women23": 410.6,
+    "pop20": 32054159,
+    "share20": 2.27,
+    "share10": 2.15
   }
 };
 const POINTS = [
@@ -598,7 +815,9 @@ const POINTS = [
     "coord": [
       116.4,
       39.9
-    ]
+    ],
+    "revenue": 320.1,
+    "revenueRank": 8
   },
   {
     "name": "天津",
@@ -608,7 +827,9 @@ const POINTS = [
     "coord": [
       117.2,
       39.12
-    ]
+    ],
+    "revenue": 197.1,
+    "revenueRank": 14
   },
   {
     "name": "石家庄",
@@ -618,7 +839,9 @@ const POINTS = [
     "coord": [
       114.52,
       38.05
-    ]
+    ],
+    "revenue": 137.5,
+    "revenueRank": 23
   },
   {
     "name": "太原",
@@ -648,7 +871,9 @@ const POINTS = [
     "coord": [
       123.43,
       41.8
-    ]
+    ],
+    "revenue": 123.4,
+    "revenueRank": 28
   },
   {
     "name": "长春",
@@ -658,7 +883,9 @@ const POINTS = [
     "coord": [
       125.32,
       43.9
-    ]
+    ],
+    "revenue": 62.6,
+    "revenueRank": 49
   },
   {
     "name": "哈尔滨",
@@ -668,7 +895,9 @@ const POINTS = [
     "coord": [
       126.53,
       45.8
-    ]
+    ],
+    "revenue": 83.4,
+    "revenueRank": 40
   },
   {
     "name": "上海",
@@ -678,7 +907,9 @@ const POINTS = [
     "coord": [
       121.47,
       31.23
-    ]
+    ],
+    "revenue": 2713.3,
+    "revenueRank": 1
   },
   {
     "name": "南京",
@@ -688,7 +919,9 @@ const POINTS = [
     "coord": [
       118.78,
       32.07
-    ]
+    ],
+    "revenue": 125.9,
+    "revenueRank": 26
   },
   {
     "name": "杭州",
@@ -698,7 +931,9 @@ const POINTS = [
     "coord": [
       120.15,
       30.28
-    ]
+    ],
+    "revenue": 410.3,
+    "revenueRank": 5
   },
   {
     "name": "合肥",
@@ -708,7 +943,9 @@ const POINTS = [
     "coord": [
       117.25,
       31.83
-    ]
+    ],
+    "revenue": 133.1,
+    "revenueRank": 25
   },
   {
     "name": "福州",
@@ -718,7 +955,9 @@ const POINTS = [
     "coord": [
       119.3,
       26.08
-    ]
+    ],
+    "revenue": 83.7,
+    "revenueRank": 38
   },
   {
     "name": "南昌",
@@ -728,7 +967,9 @@ const POINTS = [
     "coord": [
       115.85,
       28.68
-    ]
+    ],
+    "revenue": 121.4,
+    "revenueRank": 30
   },
   {
     "name": "济南",
@@ -738,7 +979,9 @@ const POINTS = [
     "coord": [
       116.98,
       36.67
-    ]
+    ],
+    "revenue": 116.6,
+    "revenueRank": 31
   },
   {
     "name": "郑州",
@@ -748,7 +991,9 @@ const POINTS = [
     "coord": [
       113.62,
       34.75
-    ]
+    ],
+    "revenue": 234.5,
+    "revenueRank": 10
   },
   {
     "name": "武汉",
@@ -758,7 +1003,9 @@ const POINTS = [
     "coord": [
       114.3,
       30.6
-    ]
+    ],
+    "revenue": 221.4,
+    "revenueRank": 12
   },
   {
     "name": "长沙",
@@ -768,7 +1015,9 @@ const POINTS = [
     "coord": [
       112.93,
       28.23
-    ]
+    ],
+    "revenue": 152.1,
+    "revenueRank": 20
   },
   {
     "name": "广州",
@@ -778,7 +1027,9 @@ const POINTS = [
     "coord": [
       113.27,
       23.13
-    ]
+    ],
+    "revenue": 905.5,
+    "revenueRank": 2
   },
   {
     "name": "南宁",
@@ -788,7 +1039,9 @@ const POINTS = [
     "coord": [
       108.37,
       22.82
-    ]
+    ],
+    "revenue": 82.3,
+    "revenueRank": 41
   },
   {
     "name": "海口",
@@ -808,7 +1061,9 @@ const POINTS = [
     "coord": [
       106.55,
       29.57
-    ]
+    ],
+    "revenue": 174.7,
+    "revenueRank": 16
   },
   {
     "name": "成都",
@@ -818,7 +1073,9 @@ const POINTS = [
     "coord": [
       104.07,
       30.67
-    ]
+    ],
+    "revenue": 238.5,
+    "revenueRank": 9
   },
   {
     "name": "贵阳",
@@ -838,7 +1095,9 @@ const POINTS = [
     "coord": [
       102.72,
       25.05
-    ]
+    ],
+    "revenue": 84.3,
+    "revenueRank": 37
   },
   {
     "name": "拉萨",
@@ -858,7 +1117,9 @@ const POINTS = [
     "coord": [
       108.93,
       34.27
-    ]
+    ],
+    "revenue": 150.6,
+    "revenueRank": 21
   },
   {
     "name": "兰州",
@@ -908,7 +1169,9 @@ const POINTS = [
     "coord": [
       119.65,
       29.08
-    ]
+    ],
+    "revenue": 447.4,
+    "revenueRank": 4
   },
   {
     "name": "深圳",
@@ -918,7 +1181,9 @@ const POINTS = [
     "coord": [
       114.05,
       22.55
-    ]
+    ],
+    "revenue": 633.6,
+    "revenueRank": 3
   },
   {
     "name": "东莞",
@@ -928,7 +1193,9 @@ const POINTS = [
     "coord": [
       113.75,
       23.05
-    ]
+    ],
+    "revenue": 370.4,
+    "revenueRank": 6
   },
   {
     "name": "苏州",
@@ -938,7 +1205,9 @@ const POINTS = [
     "coord": [
       120.58,
       31.3
-    ]
+    ],
+    "revenue": 341.5,
+    "revenueRank": 7
   },
   {
     "name": "揭阳",
@@ -948,7 +1217,9 @@ const POINTS = [
     "coord": [
       116.37,
       23.55
-    ]
+    ],
+    "revenue": 222.5,
+    "revenueRank": 11
   },
   {
     "name": "汕头",
@@ -958,7 +1229,9 @@ const POINTS = [
     "coord": [
       116.68,
       23.35
-    ]
+    ],
+    "revenue": 189.9,
+    "revenueRank": 15
   },
   {
     "name": "佛山",
@@ -968,7 +1241,9 @@ const POINTS = [
     "coord": [
       113.12,
       23.02
-    ]
+    ],
+    "revenue": 218.1,
+    "revenueRank": 13
   },
   {
     "name": "泉州",
@@ -978,7 +1253,9 @@ const POINTS = [
     "coord": [
       118.67,
       24.88
-    ]
+    ],
+    "revenue": 155.9,
+    "revenueRank": 19
   },
   {
     "name": "温州",
@@ -988,7 +1265,9 @@ const POINTS = [
     "coord": [
       120.7,
       28
-    ]
+    ],
+    "revenue": 135.1,
+    "revenueRank": 24
   },
   {
     "name": "保定",
@@ -998,7 +1277,9 @@ const POINTS = [
     "coord": [
       115.47,
       38.87
-    ]
+    ],
+    "revenue": 144.1,
+    "revenueRank": 22
   },
   {
     "name": "临沂",
@@ -1008,14 +1289,18 @@ const POINTS = [
     "coord": [
       118.35,
       35.05
-    ]
+    ],
+    "revenue": 106,
+    "revenueRank": 34
   },
   {
     "name": "宁波",
     "province": "浙江",
     "rank": 24,
     "count": 386531.9,
-    "coord": null
+    "coord": null,
+    "revenue": 158,
+    "revenueRank": 18
   },
   {
     "name": "青岛",
@@ -1025,7 +1310,9 @@ const POINTS = [
     "coord": [
       120.38,
       36.07
-    ]
+    ],
+    "revenue": 125.6,
+    "revenueRank": 27
   },
   {
     "name": "廊坊",
@@ -1035,7 +1322,9 @@ const POINTS = [
     "coord": [
       116.7,
       39.52
-    ]
+    ],
+    "revenue": 122.9,
+    "revenueRank": 29
   },
   {
     "name": "嘉兴",
@@ -1045,7 +1334,9 @@ const POINTS = [
     "coord": [
       120.75,
       30.75
-    ]
+    ],
+    "revenue": 161.4,
+    "revenueRank": 17
   },
   {
     "name": "南通",
@@ -1055,7 +1346,9 @@ const POINTS = [
     "coord": [
       120.88,
       31.98
-    ]
+    ],
+    "revenue": 91,
+    "revenueRank": 36
   },
   {
     "name": "台州",
@@ -1065,7 +1358,9 @@ const POINTS = [
     "coord": [
       121.43,
       28.68
-    ]
+    ],
+    "revenue": 79.9,
+    "revenueRank": 42
   },
   {
     "name": "中山",
@@ -1075,7 +1370,9 @@ const POINTS = [
     "coord": [
       121.63,
       38.92
-    ]
+    ],
+    "revenue": 111.6,
+    "revenueRank": 32
   },
   {
     "name": "绍兴",
@@ -1085,7 +1382,9 @@ const POINTS = [
     "coord": [
       120.47,
       30.08
-    ]
+    ],
+    "revenue": 69.4,
+    "revenueRank": 46
   },
   {
     "name": "无锡",
@@ -1095,7 +1394,9 @@ const POINTS = [
     "coord": [
       120.3,
       31.57
-    ]
+    ],
+    "revenue": 109.6,
+    "revenueRank": 33
   },
   {
     "name": "商丘",
@@ -1105,7 +1406,9 @@ const POINTS = [
     "coord": [
       115.65,
       34.45
-    ]
+    ],
+    "revenue": 67.2,
+    "revenueRank": 47
   },
   {
     "name": "邢台",
@@ -1115,7 +1418,9 @@ const POINTS = [
     "coord": [
       114.48,
       37.07
-    ]
+    ],
+    "revenue": 71.7,
+    "revenueRank": 43
   },
   {
     "name": "徐州",
@@ -1125,7 +1430,9 @@ const POINTS = [
     "coord": [
       117.18,
       34.27
-    ]
+    ],
+    "revenue": 66.1,
+    "revenueRank": 48
   },
   {
     "name": "惠州",
@@ -1135,7 +1442,9 @@ const POINTS = [
     "coord": [
       114.42,
       23.12
-    ]
+    ],
+    "revenue": 83.7,
+    "revenueRank": 39
   },
   {
     "name": "潍坊",
@@ -1145,7 +1454,9 @@ const POINTS = [
     "coord": [
       119.15,
       36.7
-    ]
+    ],
+    "revenue": 60.1,
+    "revenueRank": 50
   },
   {
     "name": "咸阳",
@@ -1165,7 +1476,9 @@ const POINTS = [
     "coord": [
       116.83,
       38.3
-    ]
+    ],
+    "revenue": 70.3,
+    "revenueRank": 45
   },
   {
     "name": "厦门",
@@ -1175,7 +1488,16 @@ const POINTS = [
     "coord": [
       118.08,
       24.48
-    ]
+    ],
+    "revenue": 100.4,
+    "revenueRank": 35
+  },
+  {
+    "name": "常州",
+    "province": "江苏",
+    "coord": null,
+    "revenue": 71.1,
+    "revenueRank": 44
   }
 ];
 const METRICS = {
@@ -1280,6 +1602,48 @@ const METRICS = {
     "元/件",
     1,
     2
+  ],
+  "pop20": [
+    "常住人口 · 2020",
+    "万人",
+    10000,
+    2
+  ],
+  "share10": [
+    "全国人口占比 · 2010",
+    "%",
+    1,
+    2
+  ],
+  "share20": [
+    "全国人口占比 · 2020",
+    "%",
+    1,
+    2
+  ],
+  "legal23": [
+    "二三产业法人单位 · 2023",
+    "万个",
+    1,
+    1
+  ],
+  "sites23": [
+    "产业活动单位 · 2023",
+    "万个",
+    1,
+    1
+  ],
+  "jobs23": [
+    "法人单位从业人员 · 2023",
+    "万人",
+    1,
+    1
+  ],
+  "women23": [
+    "其中女性从业人员 · 2023",
+    "万人",
+    1,
+    1
   ]
 };
 const CAPITALS = {"北京":"北京","天津":"天津","河北":"石家庄","山西":"太原","内蒙古":"呼和浩特","辽宁":"沈阳","吉林":"长春","黑龙江":"哈尔滨","上海":"上海","江苏":"南京","浙江":"杭州","安徽":"合肥","福建":"福州","江西":"南昌","山东":"济南","河南":"郑州","湖北":"武汉","湖南":"长沙","广东":"广州","广西":"南宁","海南":"海口","重庆":"重庆","四川":"成都","贵州":"贵阳","云南":"昆明","西藏":"拉萨","陕西":"西安","甘肃":"兰州","青海":"西宁","宁夏":"银川","新疆":"乌鲁木齐"};

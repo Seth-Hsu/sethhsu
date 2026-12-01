@@ -10,6 +10,8 @@ let metric = Object.hasOwn(METRICS,params.get('metric')) ? params.get('metric') 
 let selectedCity = null;
 const groups = {
   '经济概览':['gdp','growth'],
+  '人口与就业':['pop20','share10','share20','jobs23','women23'],
+  '经营主体':['legal23','sites23'],
   '市场需求':['spend','retailGrowth','spendGrowth','income','incomeGrowth'],
   '外贸':['exports','exportGrowth','imports','importGrowth','trade','tradeGrowth'],
   '物流':['parcels','parcelGrowth','rev','parcelYield']
@@ -54,7 +56,7 @@ function mapUI(){
     }
   }else{
     for(const p of names){const [c,r]=coords[p],x=45+c*80+(r%2)*36,y=31+r*49;
-      marks+='<g class="point" role="button" tabindex="0" aria-label="'+p+'，'+fmt(p,metric)+'" data-p="'+p+'" transform="translate('+x+' '+y+')"><title>'+p+' · '+fmt(p,metric)+'</title><polygon points="-35,-15 0,-29 35,-15 35,15 0,29 -35,15" fill="'+fill(p)+'" stroke="'+(p===region?'#dd8a39':'#f4f6ec')+'" stroke-width="'+(p===region?5:2)+'"/><text text-anchor="middle" y="5" fill="'+(rank(p,metric)<=16?'#fff':'#163c32')+'" font-size="15">'+p+'</text></g>';}
+      marks+='<g class="point" role="button" tabindex="0" aria-label="'+p+'，'+fmt(p,metric)+'" data-p="'+p+'" transform="translate('+x+' '+y+')"><title>'+p+' · '+fmt(p,metric)+'</title><polygon points="-35,-15 0,-29 35,-15 35,15 0,29 -35,15" fill="'+fill(p)+'" stroke="'+(p===region?'#ca8a31':p===peer?'#9d5845':'#f4f6ec')+'" stroke-width="'+(p===region?5:p===peer?3:2)+'"/><text text-anchor="middle" y="-1" fill="'+(rank(p,metric)<=16?'#fff':'#163c32')+'" font-size="15">'+p+'</text><text class="tile-value" text-anchor="middle" y="14" fill="'+(rank(p,metric)<=16?'#fff':'#163c32')+'" font-size="11">'+format(REGIONS[p][metric]/METRICS[metric][2],Math.min(1,METRICS[metric][3]))+'</text></g>';}
   }
   $('plot').innerHTML='<svg viewBox="0 0 740 415" aria-label="'+(view==='geo'?'城市空间分布':'地区蜂巢图')+'"><g stroke="#bed0bc" stroke-width=".7">'+grid.replaceAll('<text ','<text stroke="none" fill="#687e6b" font-size="10" ')+'</g>'+marks+'</svg>';
   $('zoom-tools').style.display=view==='geo'?'flex':'none';
@@ -76,6 +78,7 @@ function comparisonTable(keys) {
   return '<thead><tr><th>指标</th><th>'+region+'</th><th>'+peer+'</th><th>相差（前者减后者）</th></tr></thead><tbody>'+
     keys.map(k=>'<tr class="'+(k===metric?'current-row':'')+'"><th scope="row">'+METRICS[k][0]+'</th><td>'+fmt(region,k)+'</td><td>'+fmt(peer,k)+'</td><td>'+delta(k)+'</td></tr>').join('')+'</tbody>';
 }
+const metricYear=k=>/\d{2}$/.test(k)?2000+Number(k.slice(-2)):2025;
 function render(){
   const group=groupOf(metric);
   const active=groups[group];
@@ -84,17 +87,20 @@ function render(){
   $('view').value=view;
   $('peer').innerHTML=options(names.filter(p=>p!==region).map(p=>[p,p]),peer);
   for(const btn of $('lenses').children)btn.setAttribute('aria-pressed',btn.textContent===group);
-  $('name').textContent=selectedCity||region;
+  $('metric-year').textContent=metricYear(metric)+' 年';
+ const ranks=ordered();
+ $('distribution').innerHTML=ranks.map((p,i)=>'<i title="'+p+' · '+fmt(p,metric)+'" class="'+(p===region?'chosen':p===peer?'peer':'')+'" style="height:'+Math.round(8+(31-i)*0.72)+'px"></i>').join('');
+ $('name').textContent=selectedCity||region;
   const city=POINTS.find(p=>p.name===selectedCity);
   $('selected-kind').textContent=city?'城市节点 · '+region:'省级地区档案';
   $('indicator').textContent=region+' · '+METRICS[metric][0];
   $('map-title').textContent=METRICS[metric][0]+'分布';
   $('headline').textContent=fmt(region,metric);
-  $('what').textContent='31 地区排名 '+rank(region,metric)+' / 31'+(city?.rank?' · 本市快递处理量 '+format(city.count/10000,2)+' 亿件（第 '+city.rank+' 位）':'');
+  $('what').textContent='31 地区排名 '+rank(region,metric)+' / 31'+(city?.revenueRank?' · 本市快递收入 '+fmtCityRevenue(city):'')+(city?.rank?' · 本市快递处理量 '+format(city.count/10000,2)+' 亿件（第 '+city.rank+' 位）':'');
   $('difference').textContent=peer+' '+fmt(peer,metric)+'，相差 '+delta(metric)+'。';
   $('facts').innerHTML=active.filter(k=>k!==metric).slice(0,3).map(k=>'<div><dt>'+METRICS[k][0]+'</dt><dd>'+fmt(region,k)+'</dd></div>').join('');
   $('pair').textContent=region+' 与 '+peer;
-  $('compare-caption').textContent=group+' · '+active.length+' 项指标，2025 全年';
+  $('compare-caption').textContent=group+' · '+active.length+' 项指标 · '+[...new Set(active.map(metricYear))].sort().join(' / ')+' 年';
   $('comparison').innerHTML=comparisonTable(active);
   $('other-comparison').innerHTML=comparisonTable(Object.keys(METRICS).filter(k=>!active.includes(k)));
   $('leaders').innerHTML=ordered().map(p=>'<li><button data-region="'+p+'">'+rank(p,metric)+'　'+p+' · '+fmt(p,metric)+'</button></li>').join('');
@@ -116,25 +122,29 @@ $('zoom-in').onclick=()=>{zoom=Math.min(5,zoom*1.4);mapUI()};
 $('zoom-out').onclick=()=>{zoom=Math.max(.75,zoom/1.4);mapUI()};
 $('reset').onclick=()=>{zoom=1;dx=dy=0;mapUI()};
 $('leaders').onclick=e=>{const p=e.target.closest('button')?.dataset.region;if(p){select(p);$('region').focus();}};
-const cities=POINTS.filter(p=>p.rank).sort((a,b)=>a.rank-b.rank);
+function fmtCityRevenue(p){return format(p.revenue,1)+' 亿元（第 '+p.revenueRank+' 位）';}
 function filterCities(){
   const q=$('city-search').value.trim();
+  const revenue=$('city-sort').value==='revenue';
+  const key=revenue?'revenueRank':'rank';
+  const cities=POINTS.filter(p=>p[key]).sort((a,b)=>a[key]-b[key]);
   const matches=cities.filter(p=>(p.name+p.province).includes(q));
   $('city-list').replaceChildren();
   for(const p of matches){
     const button=document.createElement('button');
-    button.textContent=p.rank+'　'+p.name+' · '+format(p.count/10000,2)+' 亿件';
+    button.textContent=p[key]+'　'+p.name+' · '+(revenue?format(p.revenue,1)+' 亿元':format(p.count/10000,2)+' 亿件');
     button.onclick=()=>{view='geo';zoom=1;dx=0;dy=0;select(p.province,p.name);$('atlas').scrollIntoView();$('region').focus({preventScroll:true});};
     $('city-list').append(button);
   }
   $('city-count').textContent=matches.length?'匹配 '+matches.length+' 城':'未找到匹配城市，可试省份简称。';
 }
 $('city-search').oninput=filterCities;
+$('city-sort').onchange=filterCities;
 $('download').onclick=()=>{
   const keys=Object.keys(METRICS);
-  const rows=[['地区','年度',...keys.map(k=>METRICS[k][0]+'（'+METRICS[k][1]+'）')],...names.map(p=>[p,2025,...keys.map(k=>(REGIONS[p][k]/METRICS[k][2]).toFixed(k==='gdp'||k==='parcels'?5:METRICS[k][3]))])];
+  const rows=[['地区',...keys.map(k=>METRICS[k][0]+'（'+metricYear(k)+'年，'+METRICS[k][1]+'）')],...names.map(p=>[p,...keys.map(k=>(REGIONS[p][k]/METRICS[k][2]).toFixed(k==='gdp'||k==='parcels'?5:METRICS[k][3]))])];
   const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');link.href=url;link.download='中国商业地图-31地区-2025.csv';link.click();
+  const link=document.createElement('a');link.href=url;link.download='中国商业地图-31地区-普查及年度数据.csv';link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 filterCities();

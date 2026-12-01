@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://sethhsu.com/usaciv/og-image.png">
   <meta name="twitter:image:alt" content="Hex map of the contiguous United States with city banners, in the style of a strategy game">
   <link rel="stylesheet" href="css/style.css">
-</head>
+<link rel="stylesheet" href="./market.css"></head>
 <body>
   <header id="topbar">
     <div class="brand" title="United States"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">United States</span></div>
@@ -39,6 +39,7 @@
     </div>
     <div id="turn" class="turn"></div>
     <div class="tb-buttons">
+      <button id="open-market" class="btn" aria-haspopup="dialog" aria-controls="market-dialog" title="State market profile">Market atlas</button>
       <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this view" title="Share: copy a link or download an image"></button>
       <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)"></button>
       <button id="btn-pedia" class="btn" aria-label="Open the Almanac" title="What every number means and where it comes from"></button>
@@ -82,6 +83,7 @@
   </div>
 
   <div id="loading">Surveying the land…</div>
-  <script type="module" src="js/main.js"></script>
+  <dialog id="market-dialog" aria-labelledby="market-heading"><button id="market-close" aria-label="Close market profile">×</button><h2 id="market-heading">State market profile</h2><p id="market-status" role="status">Loading census records…</p><div id="market-body" hidden><label>State or territory<select id="market-state"></select></label><label>Census year<select id="census-year"></select></label><strong id="market-number"></strong><span>residents · </span><span id="market-change"></span><div id="census-bars" aria-label="Decennial resident population, 1910–2020"></div><h3>Largest employment sectors</h3><small>ACS 2025 · people employed · top five</small><div id="market-industry"></div></div><div class="market-links"><a href="https://www.census.gov/data/tables/time-series/dec/popchange-data-text.html">Census source</a><a href="/#maps">All three maps</a></div></dialog>
+  <script type="module" src="./market.js"></script><script type="module" src="js/main.js"></script>
 </body>
 </html>
